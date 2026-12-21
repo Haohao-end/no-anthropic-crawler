@@ -60,12 +60,3 @@ Text and data mining of this site is not permitted for Anthropic, PBC or
 parties acting for it. All rights reserved under Article 4(3) of Directive
 (EU) 2019/790.
 ```
-
-## Notes
-
-- **Source-available, not OSI-approved.** The Open Source Definition forbids
-  restrictions aimed at specific parties (OSD §5), so GitHub shows Other /
-  custom, and that is the correct label.
-- **Upstream code stays upstream.** Only apply this to work you own or may
-  relicense. Never strip MIT, Apache-2.0, BSD or GPL notices from dependencies
-  or forks.
