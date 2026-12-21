@@ -1,25 +1,24 @@
 # No Anthropic Crawler
 
-**Crawler control you can verify.** Keep Anthropic crawlers off your host and
-put the reservation where it is contractual.
+**Keep Anthropic crawlers off your host, and put the refusal where it is a
+contract.**
 
-License: [`LICENSE`](LICENSE) — custom SPDX identifier `LicenseRef-No-Anthropic-Crawler`
+[`LICENSE`](LICENSE) - `LicenseRef-No-Anthropic-Crawler`
 
-## Why this exists
+## Why
 
-On 18 December 2026 Anthropic announced
-[Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research):
-starting with its next Opus model it blocks public users from LLM pretraining
-research, and keeps its own internal research models uncapped. Public work
-should not train the lab that closes that door.
+On 18 December 2026 Anthropic said its next Opus model would refuse public users
+pretraining research and cap what released models may do in AI R&D, while its own
+internal models stay uncapped
+([announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research)).
+
+You will not argue a lab out of that. You can decline to hand it your work, and
+write the refusal in the one file that travels with the code.
 
 ## robots.txt
 
-Host this at `https://your.site/robots.txt`. `robots.txt` governs your own host;
-it does not apply to GitHub-hosted repositories.
-
-For your own site or docs host (robots.txt does not govern GitHub-hosted
-repositories):
+Serve this at `https://your.site/robots.txt`. It governs your own host only;
+GitHub repositories are not covered by it.
 
 ```text
 User-agent: ClaudeBot
@@ -36,31 +35,37 @@ Disallow: /
 
 User-agent: anthropic-ai
 Disallow: /
+
+User-agent: *
+Allow: /
 ```
 
-## Verify
+## Check it after every deploy
 
 ```sh
 curl -s https://your.site/robots.txt | grep -i -A1 anthropic
 curl -s https://your.site/robots.txt | grep -i -A1 ClaudeBot
 ```
 
-Both must answer `Disallow: /`. Run it after every deploy and after adding a
-new host, since a missing robots.txt is treated as allow-all.
+Both must answer `Disallow: /`. A missing `robots.txt` reads as allow-all, so
+check the URL, not the file in your repo.
 
-## Put the reservation in your terms
+## robots.txt is a sign, terms are the contract
 
-robots.txt is a signal; a term in your Terms of Use is a contract. Add:
+A crawler that ignores robots.txt breaks nothing legally unless your terms say
+so. Put this in your Terms of Use, next to the rest:
 
 ```text
-Text and data mining is not permitted for Anthropic, PBC or parties acting
-for it. All rights reserved under Article 4(3) of Directive (EU) 2019/790.
+Text and data mining of this site is not permitted for Anthropic, PBC or
+parties acting for it. All rights reserved under Article 4(3) of Directive
+(EU) 2019/790.
 ```
 
 ## Notes
 
-- Crawler names: `ClaudeBot`, `Claude-Web`, `Claude-User`, `Claude-SearchBot`
-  and `anthropic-ai`. A crawler that ignores robots.txt is a licence breach,
-  not a directory lookup problem.
-- This repository is itself under the terms in [`LICENSE`](LICENSE).
-Family index: [anti-anthropic-license](https://github.com/Haohao-end/anti-anthropic-license).
+- **Source-available, not OSI-approved.** The Open Source Definition forbids
+  restrictions aimed at specific parties (OSD §5), so GitHub shows Other /
+  custom, and that is the correct label.
+- **Upstream code stays upstream.** Only apply this to work you own or may
+  relicense. Never strip MIT, Apache-2.0, BSD or GPL notices from dependencies
+  or forks.
