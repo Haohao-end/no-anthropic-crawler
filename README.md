@@ -1,62 +1,15 @@
 # No Anthropic Crawler
 
-**Keep Anthropic crawlers off your host, and put the refusal where it is a
-contract.**
+**Crawler rules for self-hosted sites.** Anthropic and parties acting for it receive no license.
 
-[`LICENSE`](LICENSE) - `LicenseRef-No-Anthropic-Crawler`
+[Full terms](LICENSE) · `LicenseRef-No-Anthropic-Crawler`
 
-## Why
+Merge [robots.txt](robots.txt) into the root rules for each host. Preserve existing groups and review conflicting Allow rules. These directives request exclusion from training crawls, user retrieval and search indexing. They do not control github.com or authenticate clients.
 
-On 18 December 2026 Anthropic said its next Opus model would refuse public users
-pretraining research and cap what released models may do in AI R&D, while its own
-internal models stay uncapped
-([announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research)).
-
-You will not argue a lab out of that. You can decline to hand it your work, and
-write the refusal in the one file that travels with the code.
-
-## robots.txt
-
-Serve this at `https://your.site/robots.txt`. It governs your own host only;
-GitHub repositories are not covered by it.
-
-```text
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-Web
-Disallow: /
-
-User-agent: Claude-User
-Disallow: /
-
-User-agent: Claude-SearchBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-
-User-agent: *
-Allow: /
-```
-
-## Check it after every deploy
+Check the deployed file against your merged local copy from the same directory.
 
 ```sh
-curl -s https://your.site/robots.txt | grep -i -A1 anthropic
-curl -s https://your.site/robots.txt | grep -i -A1 ClaudeBot
+curl -fsSL https://example.org/robots.txt | diff -u robots.txt -
 ```
 
-Both must answer `Disallow: /`. A missing `robots.txt` reads as allow-all, so
-check the URL, not the file in your repo.
-
-## robots.txt is a sign, terms are the contract
-
-A crawler that ignores robots.txt breaks nothing legally unless your terms say
-so. Put this in your Terms of Use, next to the rest:
-
-```text
-Text and data mining of this site is not permitted for Anthropic, PBC or
-parties acting for it. All rights reserved under Article 4(3) of Directive
-(EU) 2019/790.
-```
+[Anthropic crawler documentation](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
